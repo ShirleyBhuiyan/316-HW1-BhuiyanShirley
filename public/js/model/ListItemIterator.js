@@ -38,7 +38,8 @@ export class ListItemIterator extends Iterator {
      * @return {boolean} true while there is another item to hand out
      */
     hasNext() {
-        return false;
+        // size() instead of length because we want to know how many items are actually in the list 
+        return this.#cursor < this.#list.size(); 
     }
 
     /**
