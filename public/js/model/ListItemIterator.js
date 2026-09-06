@@ -38,7 +38,7 @@ export class ListItemIterator extends Iterator {
      * @return {boolean} true while there is another item to hand out
      */
     hasNext() {
-        // size() instead of length because we want to know how many items are actually in the list 
+        // size() instead of .length because we want to know how many items are actually in the list 
         return this.#cursor < this.#list.size(); 
     }
 
@@ -47,7 +47,12 @@ export class ListItemIterator extends Iterator {
      * @throws {RangeError} if there is no next item
      */
     next() {
-        return null;
+         if (!this.hasNext()) {
+            throw new RangeError("ListItemIterator has no more items!");
+        }
+       const item = this.#list.getItemAt(this.#cursor); // this gets the current item in list at cursor posit
+        this.#cursor++; // cursor moves onto the next item in list 
+        return item; // return item at cursor position before it incremented forward 
     }
 
     /**
