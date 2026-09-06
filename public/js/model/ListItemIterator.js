@@ -59,5 +59,6 @@ export class ListItemIterator extends Iterator {
      * Puts the iterator back at the first item.
      */
     reset() {
+        this.#cursor = 0;
     }
 }
