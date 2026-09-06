@@ -21,11 +21,17 @@
 import { Iterator } from '../common/Iterator.js';
 
 export class ListItemIterator extends Iterator {
+    // hold the lists and a cursor in private fields
+    #cursor 
+    #list 
+
     /**
      * @param {WolfieList} list the list to walk
      */
     constructor(list) {
         super();
+        this.#list = list; 
+        this.reset(); 
     }
 
     /**
