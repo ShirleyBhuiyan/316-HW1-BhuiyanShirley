@@ -31,6 +31,11 @@ export class ListItem {
     #id;
     #description;
     #dateEntered;
+    // added three more private fields that were missing 
+    #targetDate; 
+    #priority; 
+    #completed; 
+
 
     /**
      * @param {Object} initialValues any subset of the fields below
