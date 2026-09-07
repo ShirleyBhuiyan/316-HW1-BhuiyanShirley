@@ -51,13 +51,16 @@ export class ListItem {
         this.#description = description;
         this.#dateEntered = DateUtil.clean(dateEntered) ?? DateUtil.today();
 
-        this.#priority = "Low"; // ensures default priority to low
         if (priority === "Medium") { 
             this.#priority = "Medium"; // sets priority to medium if user chooses medium 
         } else if (priority === "High") { 
             this.#priority = "High"; // sets priority to high if user chooses high
+        } else { 
+            this.#priority = "Low"; // ensures default priority to low
         }
 
+        this.#completed = completed; // completed is set to false by default, user can set to true once task completed 
+        this.#targetDate = DateUtil.clean(targetDate); //
 
     }
 
