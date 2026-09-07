@@ -23,10 +23,10 @@ import { Iterator } from '../common/Iterator.js';
 export class ListItemIterator extends Iterator {
     // holds the lists and a cursor in private fields
     // position of item user is currently on list, or about to go to 
-    #cursor
+    #cursor;
     //The WolfieList that we are going to go through. 
-    #list
-    #indexOfLastReturned 
+    #list;
+    #indexOfLastReturned;
 
 
 
