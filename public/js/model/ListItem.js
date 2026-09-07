@@ -60,7 +60,7 @@ export class ListItem {
         }
 
         this.#completed = completed; // completed is set to false by default, user can set to true once task completed 
-        this.#targetDate = DateUtil.clean(targetDate); //
+        this.#targetDate = DateUtil.clean(targetDate); // clean checks if it is a valid date 
 
     }
 
@@ -73,7 +73,17 @@ export class ListItem {
     get id() { return this.#id; }
     get description() { return this.#description; }
     get dateEntered() { return this.#dateEntered; }
-
+    
+    get targetDate() {
+        return this.#targetDate;
+    }
+    get priority() { 
+        return this.#priority; 
+    }
+    get completed() { 
+        return this.#completed;
+    }
+   
     /**
      * @return {Object} just this item's editable values, i.e. everything except
      * the id. This is the snapshot the edit transaction remembers.
