@@ -112,9 +112,24 @@ export class ListItem {
      *
      * @param {Object} values the new description and dateEntered
      */
-    applyValues({ description, dateEntered }) {
+    applyValues({ description, dateEntered, targetDate, priority, completed }) {
         if (description !== undefined) this.#description = description;
         if (dateEntered !== undefined) this.#dateEntered = DateUtil.clean(dateEntered) ?? this.#dateEntered;
+        if (targetDate !== undefined) this.#targetDate = DateUtil.clean(targetDate) ?? this.#targetDate;
+
+        if (priority !== undefined) { 
+            if (priority === "Medium") { 
+                this.#priority = "Medium"; 
+            } else if (priority === "High") { 
+                this.#priority = "High"; 
+            } else { 
+                this.#priority = "Low"; 
+            }
+        }
+
+        if (completed !== undefined) { 
+            this.#completed = completed; 
+        }
     }
 
     // -------------------------------------------------------------------------
