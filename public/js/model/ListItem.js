@@ -52,11 +52,12 @@ export class ListItem {
         this.#dateEntered = DateUtil.clean(dateEntered) ?? DateUtil.today();
 
         this.#priority = "Low"; // ensures default priority to low
-        if (priority == "Medium") { 
+        if (priority === "Medium") { 
             this.#priority = "Medium"; // sets priority to medium if user chooses medium 
-        } else if (priority == "High") { 
+        } else if (priority === "High") { 
             this.#priority = "High"; // sets priority to high if user chooses high
         }
+
 
     }
 
