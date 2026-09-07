@@ -91,7 +91,10 @@ export class ListItem {
     getValues() {
         return {
             description: this.#description,
-            dateEntered: this.#dateEntered
+            dateEntered: this.#dateEntered, 
+            completed: this.#completed,        
+            priority: this.#priority, 
+            targetDate: this.#targetDate, 
         };
     }
 
