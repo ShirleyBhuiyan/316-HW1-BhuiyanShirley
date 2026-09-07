@@ -36,19 +36,30 @@ export class ListItem {
     #priority; 
     #completed; 
 
-
     /**
      * @param {Object} initialValues any subset of the fields below
      */
     constructor({
         id = IdGenerator.next('item'),
         description = '',
-        dateEntered = DateUtil.today()
+        dateEntered = DateUtil.today(),
+        completed = false, // sets boolean 
+        priority = "Low", // when nothing/no input is given for priority, it sets to low 
+        targetDate = null
     } = {}) {
         this.#id = id;
         this.#description = description;
         this.#dateEntered = DateUtil.clean(dateEntered) ?? DateUtil.today();
+
+        this.#priority = "Low"; // ensures default priority to low
+        if (priority == "Medium") { 
+            this.#priority = "Medium"; // sets priority to medium if user chooses medium 
+        } else if (priority == "High") { 
+            this.#priority = "High"; // sets priority to high if user chooses high
+        }
+
     }
+
 
     // -------------------------------------------------------------------------
     // reading. Getters rather than public fields, so that every one of these is
