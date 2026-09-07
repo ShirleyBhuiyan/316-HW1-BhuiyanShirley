@@ -31,7 +31,7 @@ export class ListItem {
     #id;
     #description;
     #dateEntered;
-    // added three more private fields that were missing 
+    // added three more private fields that were missing
     #targetDate; 
     #priority; 
     #completed; 
