@@ -25,7 +25,12 @@ export class ListItemIterator extends Iterator {
     // position of item user is currently on list, or about to go to 
     #cursor
     //The WolfieList that we are going to go through. 
-    #list 
+    #list
+    #indexOfLastReturned 
+
+
+
+
 
     /**
      * @param {WolfieList} list the list to walk
@@ -49,12 +54,20 @@ export class ListItemIterator extends Iterator {
      * @throws {RangeError} if there is no next item
      */
     next() {
-         if (!this.hasNext()) {
+        if (!this.hasNext()) {
             throw new RangeError("ListItemIterator has no more items!");
         }
-       const item = this.#list.getItemAt(this.#cursor); // this gets the current item in list at cursor posit
-        this.#cursor++; // cursor moves onto the next item in list 
-        return item; // return item at cursor position before it incremented forward 
+       const item = this.#list.getItemAt(this.#cursor); // this gets the current item in list at cursor position 
+       this.#indexOfLastReturned = this.#cursor // keeps track of last item returned 
+       this.#cursor++; // cursor moves onto the next item in list 
+       return item; // return item at cursor position before it incremented forward
+    }
+
+    /**
+     * @return {number} the position of the list next() most recently returned
+     */
+    get index() {
+        return this.#indexOfLastReturned;
     }
 
     /**
