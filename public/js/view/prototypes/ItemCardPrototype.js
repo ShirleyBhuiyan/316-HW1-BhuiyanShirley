@@ -47,6 +47,7 @@ export class ItemCardPrototype extends CardPrototype {
     initializeClone(element, item, index) {
         element.dataset.itemId = item.id;
         element.dataset.index = String(index);
+        element.setAttribute('aria-label', `Open the item  ${item.description}`);
 
         CardPrototype.requirePart(element, '.item-description').textContent = item.description;
         CardPrototype.requirePart(element, '.item-date.item-date-entered').textContent = DateUtil.format(item.dateEntered);
