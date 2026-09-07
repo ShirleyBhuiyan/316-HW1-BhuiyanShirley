@@ -158,7 +158,7 @@ export class ListItem {
      * @return {Object}
      */
     toJSON() {
-        return { id: this.#id, ...this.getValues() };
+        return { id: this.#id, ...this.getValues() }; // dont have to add anythinng to this because this.getValues() already has all the private fields that are editable 
     }
 
     /**
