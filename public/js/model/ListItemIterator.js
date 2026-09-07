@@ -75,5 +75,6 @@ export class ListItemIterator extends Iterator {
      */
     reset() {
         this.#cursor = 0;
+        this.#indexOfLastReturned = -1;
     }
 }
