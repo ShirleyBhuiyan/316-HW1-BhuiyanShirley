@@ -45,5 +45,10 @@ export class ItemCardPrototype extends CardPrototype {
      * @param {number} index where that item currently sits in the list
      */
     initializeClone(element, item, index) {
+        element.dataset.itemId = item.id;
+        element.dataset.index = String(index);
+
+        CardPrototype.requirePart(element, '.item-description').textContent = item.description;
+        CardPrototype.requirePart(element, '.item-date.item-date-entered').textContent = DateUtil.format(item.dateEntered);
     }
 }
