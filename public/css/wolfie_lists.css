@@ -69,7 +69,7 @@
         "Apple Chancery", cursive;
 
     /* ----- the one grid that both an item card and the column headers use ----- */
-    --item-grid-columns: 1.75rem minmax(8rem, 1fr) 7rem 3.5rem 6rem 5rem 4.75rem 3rem;
+    --item-grid-columns: 1.75rem minmax(8rem, 1fr) 7rem 7rem 5rem 4rem 4.75rem 3rem;
     --item-grid-areas: "handle description entered priority target completed actions";
     --card-inline-padding: 0.875rem;
     --card-accent-width: 0.3125rem;
@@ -481,6 +481,7 @@ body {
     border-radius: 1rem; 
     font-weight: 650; /* makes the priority text look bolded */
     color: var(--sbu-white); 
+    justify-self: center; /* centered grid item within its grid cell:https://www.w3schools.com/cssref/css_pr_justify-self.php*/
 }
 
 .item-target-date {
