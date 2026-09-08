@@ -203,7 +203,7 @@ export class WolfieList {
     }
 
     /**
-     * @return int totalCompleted - the num of items that are done in the list 
+     * @return int totalCompleted - the num of items that are done in list 
      */
     countCompleted() { 
         let totalCompleted = 0; // 0 items completed at first 
