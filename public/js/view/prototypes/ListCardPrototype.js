@@ -50,6 +50,11 @@ export class ListCardPrototype extends CardPrototype {
 
         CardPrototype.requirePart(element, '.list-card-title').textContent = list.name;
         CardPrototype.requirePart(element, '.list-card-subtitle').textContent =
+            /** what the original conditional is saying: 
+             * if size of list is 0. then display "No items yet" else display the amount of items there are in the list 
+             * 
+             * after task 3: if size of list is 0, then display "No items yet" else display the following: "# of 3 completed"
+             */
             (list.size() === 0) ? 'No items yet' : `${list.size()} items`;
 
         const deleteButton = CardPrototype.requirePart(element, '[data-action="delete-list"]');
