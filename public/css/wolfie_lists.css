@@ -477,11 +477,9 @@ body {
     grid-area: priority; 
     text-align: center; 
     font-size: .8rem; 
-    padding: .625rem 3rem; 
-    border-radius: .8rem; 
-    padding: .3rem .3rem; 
+    padding: .3rem 2.5rem; 
     border-radius: 1rem; 
-    font-weight: 500; /* makes the priority text look bolded */
+    font-weight: 650; /* makes the priority text look bolded */
     color: var(--sbu-white); 
 }
 
