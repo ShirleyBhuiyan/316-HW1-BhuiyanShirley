@@ -730,7 +730,7 @@ body.modal-is-open #app {
 .checkbox-field {
 }
 
-.checkbox-field input {
+.checkbox-field-input {
 }
 
 /* Everything below is scoped to .modal on purpose. The list name field up in the

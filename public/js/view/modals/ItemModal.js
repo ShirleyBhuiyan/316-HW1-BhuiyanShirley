@@ -26,6 +26,9 @@ export class ItemModal extends Modal {
     #nextButton;
     #cancelButton;
     #okButton;
+    #targetDateInput;
+    #priorityInput;
+    #checkboxInput;
 
     // which item the modal is currently being used for
     #index;
