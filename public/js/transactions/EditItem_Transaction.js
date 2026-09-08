@@ -49,6 +49,7 @@ export class EditItem_Transaction extends jsTPS_Transaction {
     static valuesAreEqual(oldValues, newValues) {
         return oldValues.description === newValues.description
             && oldValues.dateEntered === newValues.dateEntered
+            
             && oldValues.priority === newValues.priority
             && oldValues.targetDate === newValues.targetDate
             && oldValues.completed === newValues.completed;
