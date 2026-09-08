@@ -206,11 +206,11 @@ export class WolfieList {
      * @return int totalCompleted - the num of items that are done in the list 
      */
     countCompleted() { 
-        totalCompleted = 0; // 0 items completed at first 
+        let totalCompleted = 0; // 0 items completed at first 
 
         //loop through the current list so we can eventually see what items are completed or not 
-        for ( i = 0; i < this.size(); i++) { 
-            currentItem = this.#items[i]; // current item in list 
+        for ( let i = 0; i < this.size(); i++) { 
+            let currentItem = this.#items[i]; // current item in list 
 
             if (currentItem.completed == true) { 
                 totalCompleted++; 
