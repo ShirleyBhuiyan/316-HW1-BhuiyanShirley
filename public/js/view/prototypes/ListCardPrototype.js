@@ -55,7 +55,7 @@ export class ListCardPrototype extends CardPrototype {
              * 
              * after task 3: if size of list is 0, then display "No items yet" else display the following: "# of 3 completed"
              */
-            (list.size() === 0) ? 'No items yet' : `${list.countCompleted()} of ${list.size()} items completed`;
+            (list.size() === 0) ? 'No items yet' : `${list.countCompleted()} of ${list.size()} completed`;
 
         const deleteButton = CardPrototype.requirePart(element, '[data-action="delete-list"]');
         deleteButton.title = `Delete ${list.name}`;
