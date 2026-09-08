@@ -476,12 +476,12 @@ body {
 .item-priority { 
     grid-area: priority; 
     text-align: center; 
-    font-size: 1rem; 
-    padding: .625rem 1.25rem; 
+    font-size: .8rem; 
+    padding: .625rem 3rem; 
     border-radius: .8rem; 
     padding: .3rem .3rem; 
     border-radius: 1rem; 
-    font-weight: 700; /* makes the priority text look bolded */
+    font-weight: 500; /* makes the priority text look bolded */
     color: var(--sbu-white); 
 }
 
