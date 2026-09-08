@@ -212,7 +212,7 @@ export class WolfieList {
         for ( let i = 0; i < this.size(); i++) { 
             let currentItem = this.#items[i]; // current item in list 
 
-            if (currentItem.completed == true) { 
+            if (currentItem.completed === true) { 
                 totalCompleted++; 
             }
         }
