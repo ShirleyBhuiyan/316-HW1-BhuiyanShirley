@@ -472,13 +472,15 @@ body {
 
 }
 
+/*help from the following: https://www.w3schools.com/howto/howto_css_pill_button.asp */
 .item-priority { 
     grid-area: priority; 
     text-align: center; 
     font-size: .8rem; 
-    padding: .8rem; 
+    padding: .625rem 1.25rem; 
     border-radius: .8rem; 
     padding: .3rem .3rem; 
+    border-radius: 1rem; 
 }
 
 .item-target-date {
