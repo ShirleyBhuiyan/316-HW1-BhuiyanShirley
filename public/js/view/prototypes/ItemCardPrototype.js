@@ -58,5 +58,13 @@ export class ItemCardPrototype extends CardPrototype {
             CardPrototype.requirePart(element, '.item-completed-mark').textContent = "✔";
         } 
 
+        if (item.priority === "High") { 
+            element.classList.add("high"); 
+        } else if (item.priority === "Medium") { 
+            element.classList.add("medium"); 
+        } else { 
+            element.classList.add('low'); 
+        }
+
     }
 }
