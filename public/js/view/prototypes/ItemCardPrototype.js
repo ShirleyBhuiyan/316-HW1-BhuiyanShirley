@@ -60,10 +60,13 @@ export class ItemCardPrototype extends CardPrototype {
 
         if (item.priority === "High") { 
             element.classList.add("high"); 
+            element.classList.add("side-high"); 
         } else if (item.priority === "Medium") { 
             element.classList.add("medium"); 
+            element.classList.add("side-medium"); 
         } else { 
             element.classList.add('low'); 
+            element.classList.add('side-low'); 
         }
 
     }

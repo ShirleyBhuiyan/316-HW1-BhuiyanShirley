@@ -47,7 +47,7 @@
     /* ----- priority colors  ----- */
      --priority-high: #b32626;
      --priority-medium: #e4ba00;
-     --priority-low: #32ba00;
+     --priority-low: #32a508;
 
     /* ----- the tick in the completed column ----- */
     --completed-mark: #3c6b34;
@@ -69,7 +69,7 @@
         "Apple Chancery", cursive;
 
     /* ----- the one grid that both an item card and the column headers use ----- */
-    --item-grid-columns: 1.75rem minmax(8rem, 1fr) 7rem 4.75rem;
+    --item-grid-columns: 1.75rem minmax(8rem, 1fr) 7rem 7rem 7rem 7rem 4.75rem;
     --item-grid-areas: "handle description entered priority target completed actions";
     --card-inline-padding: 0.875rem;
     --card-accent-width: 0.3125rem;
