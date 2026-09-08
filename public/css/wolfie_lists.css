@@ -70,7 +70,7 @@
 
     /* ----- the one grid that both an item card and the column headers use ----- */
     --item-grid-columns: 1.75rem minmax(8rem, 1fr) 7rem 4.75rem;
-    --item-grid-areas: "handle description entered actions";
+    --item-grid-areas: "handle description entered priority target completed actions";
     --card-inline-padding: 0.875rem;
     --card-accent-width: 0.3125rem;
 }
@@ -475,9 +475,12 @@ body {
 .item-priority { 
     grid-area: priority; 
     text-align: center; 
-    font-size: 1rem; 
-
+    font-size: .8rem; 
+    padding: .8rem; 
+    border-radius: .8rem; 
+    padding: .3rem .3rem; 
 }
+
 .item-target-date {
     grid-area: target;
     text-align: center; 
@@ -487,6 +490,27 @@ body {
     grid-area: completed;
     text-align: center;  
     font-size: 1rem; 
+    color: var(--completed-mark); 
+}
+
+.side-high { 
+    border-left-color: var(--priority-high); 
+}
+.side-medium { 
+    border-left-color: var(--priority-medium); 
+}
+.side-low { 
+    border-left-color: var(--priority-low); 
+}
+
+.high { 
+    background-color: var(--priority-high); 
+}
+.medium { 
+    background-color: var(--priority-medium); 
+}
+.low { 
+  background-color: var(--priority-low); 
 }
 
 /* The dates are centered in their columns rather than pushed to one side, which
