@@ -51,6 +51,8 @@ export class ItemCardPrototype extends CardPrototype {
 
         CardPrototype.requirePart(element, '.item-description').textContent = item.description;
         CardPrototype.requirePart(element, '.item-date.item-date-entered').textContent = DateUtil.format(item.dateEntered);
+        CardPrototype.requirePart(element, '.item-target-date').textContent = DateUtil.format(item.targetDate);
+        CardPrototype.requirePart(element, '.item-priority').textContent = DateUtil.format(item.priority);
 
 
     }
