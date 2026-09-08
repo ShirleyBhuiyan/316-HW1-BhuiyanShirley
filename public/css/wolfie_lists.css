@@ -44,6 +44,11 @@
     --grey-700: #55504b;
     --grey-900: #221f1d;
 
+    /* ----- priority colors  ----- */
+     --priority-high: #b32626;
+     --priority-medium: #e4ba00;
+     --priority-low: #32ba00;
+
     /* ----- the tick in the completed column ----- */
     --completed-mark: #3c6b34;
 
@@ -464,15 +469,24 @@ body {
 
 .item-date-entered {
     grid-area: entered;
+
 }
 
 .item-priority { 
-    
+    grid-area: priority; 
+    text-align: center; 
+    font-size: 1rem; 
+
 }
 .item-target-date {
+    grid-area: target;
+    text-align: center; 
 }
 
 .item-completed-mark {
+    grid-area: completed;
+    text-align: center;  
+    font-size: 1rem; 
 }
 
 /* The dates are centered in their columns rather than pushed to one side, which
