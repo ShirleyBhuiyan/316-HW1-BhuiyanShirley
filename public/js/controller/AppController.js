@@ -21,6 +21,7 @@ import { Modal } from '../view/modals/Modal.js';
 import { ItemModal } from '../view/modals/ItemModal.js';
 
 import { DuplicateItem_Transaction } from '../transactions/DuplicateItem_Transaction.js';
+import { DeleteItem_Transaction } from '../transactions/DeleteItem_Transaction.js';
 import { EditItem_Transaction } from '../transactions/EditItem_Transaction.js';
 import { MoveItem_Transaction } from '../transactions/MoveItem_Transaction.js';
 import { RenameList_Transaction } from '../transactions/RenameList_Transaction.js';
@@ -121,6 +122,10 @@ export class AppController extends Observer {
             case EventTypes.DUPLICATE_ITEM_REQUESTED:
                 this.#model.addTransaction(
                     new DuplicateItem_Transaction(this.#model, event.get('index')));
+                break;
+            case EventTypes.DELETE_ITEM_REQUESTED:
+                this.#model.DeleteItem_Transaction(
+                    new DeleteItem_Transaction(this.#model, event.get('index')));
                 break;
             case EventTypes.MOVE_ITEM_REQUESTED:
                 this.#model.addTransaction(new MoveItem_Transaction(
@@ -268,6 +273,16 @@ export class AppController extends Observer {
             message: `The list named "${listName}" and everything in it will be permanently deleted. Deleting a list cannot be undone.`,
             acceptLabel: 'Delete List',
             context: { action: 'delete-list', listId }
+        });
+    }
+
+    // FIX this 
+    #confirmDeleteItem(itemId, itemName) {
+        this.#confirmModal.ask({
+            title: 'Delete This Item?',
+            message: `The item named "${itemName}" and everything in it will be permanently deleted. Deleting an item can be undone.`,
+            acceptLabel: 'Delete Item',
+            context: { action: 'delete-item', itemId }
         });
     }
 
