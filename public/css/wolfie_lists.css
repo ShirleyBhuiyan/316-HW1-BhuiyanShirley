@@ -723,10 +723,17 @@ body.modal-is-open #app {
     color: var(--grey-700);
 }
 
+/*style things next to eachother */
 .field-row { 
+    display: flex; 
+    gap: 0.625rem;
+    font-size: 1.1875rem;
 }
 
 .field-row-tight {
+    display: flex; 
+    gap: 0.625rem;
+    font-size: 1.1875rem;
 }
 
 .checkbox-field {
