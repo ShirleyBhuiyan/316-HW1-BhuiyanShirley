@@ -127,10 +127,9 @@ export class ItemModal extends Modal {
     #loadValues(values) {
         this.#descriptionInput.value = values.description ?? '';
         this.#dateEnteredInput.value = values.dateEntered ?? DateUtil.today();
-        this.#priorityInput.value = values.priority ?? 'Medium';
-        this.#priorityInput.value = values.priority ?? "High";
-        this.#targetDateInput.value = values.targetDate ?? '';
-        this.#checkboxInput.value = values.completed ?? false; 
+        this.#priorityInput.value = values.priority ?? "Low"; // returns low if priority value is null 
+        this.#targetDateInput.value = values.targetDate ?? ''; // returns no date if target value is null 
+        this.#checkboxInput.value = values.completed ?? false; // returns false if completed value is null 
     }   
 
     /**
