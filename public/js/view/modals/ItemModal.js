@@ -24,6 +24,7 @@ export class ItemModal extends Modal {
     #descriptionInput;
     #dateEnteredInput;
     #nextButton;
+    #previousButton;
     #cancelButton;
     #okButton;
     #targetDateInput;
@@ -44,7 +45,10 @@ export class ItemModal extends Modal {
         this.#nextButton = document.getElementById('item-next-button');
         this.#cancelButton = document.getElementById('item-cancel-button');
         this.#okButton = document.getElementById('item-ok-button');
-
+        this.#previousButton = document.getElementById('item-previous-button'); 
+        this.#targetDateInput = document.getElementById('target-date-input');
+        this.#checkboxInput = document.getElementById('checkbox-field-input');
+        this.#priorityInput = document.getElementById("priority-inptu"); 
         this.#index = -1;
         this.#itemCount = 0;
 
