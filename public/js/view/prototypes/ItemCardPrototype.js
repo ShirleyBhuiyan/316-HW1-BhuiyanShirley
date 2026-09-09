@@ -52,20 +52,18 @@ export class ItemCardPrototype extends CardPrototype {
         CardPrototype.requirePart(element, '.item-description').textContent = item.description;
         CardPrototype.requirePart(element, '.item-date.item-date-entered').textContent = DateUtil.format(item.dateEntered);
         CardPrototype.requirePart(element, '.item-target-date').textContent = DateUtil.format(item.targetDate);
-        CardPrototype.requirePart(element, '.item-priority').textContent = item.priority; 
+        CardPrototype.requirePart(element, '.priority-pill').textContent = item.priority; 
 
         if (item.completed == true) { 
             CardPrototype.requirePart(element, '.item-completed-mark').textContent = "✔";
         } 
 
         if (item.priority === "High") { 
-            CardPrototype.requirePart(element, '.priority-high').classList.add("high"); //finds priority part of item card, classList from lecture slides 
+            CardPrototype.requirePart(element, '.ipriority-pill').classList.add("priority-high"); //finds priority part of item card, classList from lec 
         } else if (item.priority === "Medium") { 
-            element.classList.add("side-medium"); 
-            CardPrototype.requirePart(element, '.priority-medium').classList.add("medium"); 
+            CardPrototype.requirePart(element, '.priority-pill').classList.add("priority-medium"); 
         } else { 
-            element.classList.add('side-low'); 
-            CardPrototype.requirePart(element, '.priority-low').classList.add("low"); 
+            CardPrototype.requirePart(element, '.priority-pill').classList.add("priority-low"); 
         }
 
     }
