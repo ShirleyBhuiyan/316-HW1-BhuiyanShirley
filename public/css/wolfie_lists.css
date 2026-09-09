@@ -487,6 +487,10 @@ body {
 .item-target-date {
     grid-area: target;
     text-align: center; 
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--grey-700);
+    
 }
 
 .item-completed-mark {
@@ -909,6 +913,7 @@ body.modal-is-open #app {
     }
 
     .item-target-date::before {
+       
     }
 
     /* stacked into rows there are no columns to center anything in, and a

@@ -129,6 +129,7 @@ export class ItemModal extends Modal {
         this.#dateEnteredInput.value = values.dateEntered ?? DateUtil.today();
         this.#priorityInput.value = values.priority ?? 'Medium';
         this.#priorityInput.value = values.priority ?? "High";
+        this.#targetDateInput.value = values.targetDate ?? '';
     }   
 
     /**
@@ -137,6 +138,7 @@ export class ItemModal extends Modal {
     #collectValues() {
         return {
             description: this.#descriptionInput.value.trim(),
+            targetDate: this.#targetDateInput.value.trim(),
             dateEntered: this.#dateEnteredInput.value || DateUtil.today(),
             priority: this.#priorityInput.value
         };
