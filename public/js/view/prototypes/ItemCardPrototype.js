@@ -54,8 +54,10 @@ export class ItemCardPrototype extends CardPrototype {
         CardPrototype.requirePart(element, '.item-target-date').textContent = DateUtil.format(item.targetDate);
         CardPrototype.requirePart(element, '.priority-pill').textContent = item.priority; 
 
-        if (item.completed == true) { 
+        if (item.completed === true) { 
             CardPrototype.requirePart(element, '.item-completed-mark').textContent = "✔";
+            element.classList.add("item-completed");
+            element.classList.add(".item-card.item-completed");
         } 
 
         if (item.priority === "High") { 
