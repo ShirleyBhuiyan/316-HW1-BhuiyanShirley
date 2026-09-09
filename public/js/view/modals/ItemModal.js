@@ -105,6 +105,7 @@ export class ItemModal extends Modal {
         this.#okButton.addEventListener('click', () => this.#commit('close'));
         this.#cancelButton.addEventListener('click', () => this.requestCancel());
         this.#nextButton.addEventListener('click', () => this.#commit('next'));
+        this.#previousButton.addEventListener('click', () => this.#commit('previous'));
 
         // pressing Enter anywhere in the form is the same as pressing OK.
         // preventDefault also stops the browser from submitting the form itself.
@@ -143,6 +144,7 @@ export class ItemModal extends Modal {
      */
     #updateNavigationButtons() {
         this.#nextButton.disabled = this.#index >= this.#itemCount - 1;
+        this.#previousButton.disabled = this.#index <= 0;
     }
 
     /**
