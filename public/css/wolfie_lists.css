@@ -737,6 +737,8 @@ body.modal-is-open #app {
 }
 
 .checkbox-field {
+    display: flex; 
+    align-items: flex-start; 
 }
 
 .checkbox-field-input {
