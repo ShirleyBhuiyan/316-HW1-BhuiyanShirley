@@ -721,7 +721,7 @@ body.modal-is-open #app {
     color: var(--grey-700);
 }
 
-.field-row {
+.field-row { 
 }
 
 .field-row-tight {
