@@ -253,17 +253,12 @@ export class AppController extends Observer {
         }
 
         // Next keeps the modal open and moves it onto the following item
-        if (then === 'next') {
-            this.#itemModal.openForItem(list, index + 1);
-        } else {
-            this.#itemModal.hide();
-        }
-
-        // Previous keeps the modal open and moves it onto the item before
-        if (then === 'previous') {
-            this.#itemModal.openForItem(list, index - 1);
-        } else {
-            this.#itemModal.hide();
+        if (then === 'next') { 
+            this.#itemModal.openForItem(list, index + 1); 
+        } else if (then === "previous") {   // Previous keeps the modal open and moves it onto the item before
+            this.#itemModal.openForItem(list, index - 1); 
+        } else { 
+            this.#itemModal.hide() 
         }
     }
 
