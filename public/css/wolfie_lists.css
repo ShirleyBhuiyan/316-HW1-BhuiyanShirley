@@ -508,6 +508,15 @@ body {
     border-left-color: var(--priority-low); 
     background-color: var(--priority-low); 
 }
+.side-priority-high{
+    border-left-color: var(--priority-high); 
+} 
+.side-priority-medium{
+    border-left-color: var(--priority-medium); 
+}
+.side-priority-low{
+    border-left-color: var(--priority-low); 
+}
 
 /* The dates are centered in their columns rather than pushed to one side, which
    is what puts each header centered over the values beneath it. Nothing is

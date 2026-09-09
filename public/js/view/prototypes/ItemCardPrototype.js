@@ -59,10 +59,13 @@ export class ItemCardPrototype extends CardPrototype {
         } 
 
         if (item.priority === "High") { 
-            CardPrototype.requirePart(element, '.ipriority-pill').classList.add("priority-high"); //finds priority part of item card, classList from lec 
+            element.classList.add("side-priority-high"); 
+            CardPrototype.requirePart(element, '.priority-pill').classList.add("priority-high"); //finds priority part of item card, classList from lec 
         } else if (item.priority === "Medium") { 
+            element.classList.add("side-priority-medium"); 
             CardPrototype.requirePart(element, '.priority-pill').classList.add("priority-medium"); 
         } else { 
+            element.classList.add("side-priority-low"); 
             CardPrototype.requirePart(element, '.priority-pill').classList.add("priority-low"); 
         }
 
