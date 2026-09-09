@@ -59,14 +59,13 @@ export class ItemCardPrototype extends CardPrototype {
         } 
 
         if (item.priority === "High") { 
-            element.classList.add("side-high"); 
-            CardPrototype.requirePart(element, '.item-priority').classList.add("high"); //finds priority part of item card, classList from lecture slides 
+            CardPrototype.requirePart(element, '.priority-high').classList.add("high"); //finds priority part of item card, classList from lecture slides 
         } else if (item.priority === "Medium") { 
             element.classList.add("side-medium"); 
-            CardPrototype.requirePart(element, '.item-priority').classList.add("medium"); 
+            CardPrototype.requirePart(element, '.priority-medium').classList.add("medium"); 
         } else { 
             element.classList.add('side-low'); 
-            CardPrototype.requirePart(element, '.item-priority').classList.add("low"); 
+            CardPrototype.requirePart(element, '.priority-low').classList.add("low"); 
         }
 
     }

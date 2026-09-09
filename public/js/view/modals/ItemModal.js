@@ -46,9 +46,10 @@ export class ItemModal extends Modal {
         this.#cancelButton = document.getElementById('item-cancel-button');
         this.#okButton = document.getElementById('item-ok-button');
         this.#previousButton = document.getElementById('item-previous-button'); 
-        this.#targetDateInput = document.getElementById('target-date-input');
-        this.#checkboxInput = document.getElementById('checkbox-field-input');
-        this.#priorityInput = document.getElementById("priority-inptu"); 
+        this.#targetDateInput = document.getElementById('item-target-date-input');
+        this.#checkboxInput = document.getElementById('item-completed-checkbox');
+        this.#priorityInput = document.getElementById("item-priority-select"); 
+
         this.#index = -1;
         this.#itemCount = 0;
 

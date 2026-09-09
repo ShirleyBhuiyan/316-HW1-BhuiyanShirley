@@ -473,7 +473,7 @@ body {
 }
 
 /*help from the following: https://www.w3schools.com/howto/howto_css_pill_button.asp */
-.item-priority { 
+.priority-pill { 
     grid-area: priority; 
     text-align: center; 
     font-size: .8rem; 
@@ -496,24 +496,17 @@ body {
     color: var(--completed-mark); 
 }
 
-.side-high { 
+.priority-high{
     border-left-color: var(--priority-high); 
-}
-.side-medium { 
-    border-left-color: var(--priority-medium); 
-}
-.side-low { 
-    border-left-color: var(--priority-low); 
-}
-
-.high { 
     background-color: var(--priority-high); 
-}
-.medium { 
+} 
+.priority-medium{
+    border-left-color: var(--priority-medium); 
     background-color: var(--priority-medium); 
 }
-.low { 
-  background-color: var(--priority-low); 
+.priority-low{
+    border-left-color: var(--priority-low); 
+    background-color: var(--priority-low); 
 }
 
 /* The dates are centered in their columns rather than pushed to one side, which
