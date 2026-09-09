@@ -130,6 +130,7 @@ export class ItemModal extends Modal {
         this.#priorityInput.value = values.priority ?? 'Medium';
         this.#priorityInput.value = values.priority ?? "High";
         this.#targetDateInput.value = values.targetDate ?? '';
+        this.#checkboxInput.value = values.completed ?? false; 
     }   
 
     /**
@@ -140,7 +141,8 @@ export class ItemModal extends Modal {
             description: this.#descriptionInput.value.trim(),
             targetDate: this.#targetDateInput.value.trim(),
             dateEntered: this.#dateEnteredInput.value || DateUtil.today(),
-            priority: this.#priorityInput.value
+            priority: this.#priorityInput.value, 
+            completed: this.#checkboxInput.checked //checked is alreaday built in property 
         };
     }
 

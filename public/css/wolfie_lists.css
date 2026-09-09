@@ -490,7 +490,6 @@ body {
     font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
     color: var(--grey-700);
-    
 }
 
 .item-completed-mark {
@@ -929,6 +928,8 @@ body.modal-is-open #app {
     /* nothing is drawn here at all unless the item is completed, so the label
        and the tick appear together or not at all */
     .item-card.item-completed .item-completed-mark::before {
+        grid-area: completed; 
+        color: var(--completed-mark); 
     }
 
     .field-row {
