@@ -920,9 +920,15 @@ body.modal-is-open #app {
     }
 
     .field-row {
+        display: flex; 
+        gap: .625rem; 
+        font-size: 1.1875rem; 
     }
 
     .field-row-tight {
+        display: flex;
+        gap: .0625rem;
+        font-size: 1.1875rem; 
     }
 }
 
