@@ -770,6 +770,7 @@ body.modal-is-open #app {
    Completed checkbox lands right beside it rather than out at the far edge of
    the modal. This rule has to come after the one above to outrank it. */
 .modal input.target-date-input {
+    width: 15.35rem; 
 }
 
 .modal input:focus,
@@ -921,14 +922,13 @@ body.modal-is-open #app {
 
     .field-row {
         display: flex; 
-        gap: .625rem; 
         font-size: 1.1875rem; 
     }
 
     .field-row-tight {
         display: flex;
-        gap: .0625rem;
         font-size: 1.1875rem; 
+        align-items: flex-end;
     }
 }
 
