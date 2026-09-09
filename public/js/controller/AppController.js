@@ -124,8 +124,7 @@ export class AppController extends Observer {
                     new DuplicateItem_Transaction(this.#model, event.get('index')));
                 break;
             case EventTypes.DELETE_ITEM_REQUESTED:
-                this.#model.DeleteItem_Transaction(
-                    new DeleteItem_Transaction(this.#model, event.get('index')));
+                this.#confirmDeleteItem(event.get('itemId'), event.get('itemName')); // confirms delete request 
                 break;
             case EventTypes.MOVE_ITEM_REQUESTED:
                 this.#model.addTransaction(new MoveItem_Transaction(
@@ -296,6 +295,9 @@ export class AppController extends Observer {
         switch (context.action) {
             case 'delete-list':
                 this.#model.deleteList(context.listId);
+                break;
+            case "delete-item": 
+                this.#model.deleteItem(context.itemId); 
                 break;
             default:
                 console.warn('AppController was confirmed for an unknown action:', context);
