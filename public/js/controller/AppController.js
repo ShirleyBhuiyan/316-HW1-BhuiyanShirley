@@ -124,7 +124,7 @@ export class AppController extends Observer {
                     new DuplicateItem_Transaction(this.#model, event.get('index')));
                 break;
             case EventTypes.DELETE_ITEM_REQUESTED:
-                this.#confirmDeleteItem(event.get('itemId'), event.get('itemName')); // confirms delete request 
+                this.#confirmDeleteItem(event.get('index')); // confirms delete request 
                 break;
             case EventTypes.MOVE_ITEM_REQUESTED:
                 this.#model.addTransaction(new MoveItem_Transaction(
@@ -276,12 +276,12 @@ export class AppController extends Observer {
     }
 
     // FIX this 
-    #confirmDeleteItem(itemId, itemName) {
+    #confirmDeleteItem(index, description) {
         this.#confirmModal.ask({
             title: 'Delete This Item?',
-            message: `The item named "${itemName}" and everything in it will be permanently deleted. Deleting an item can be undone.`,
+            message: `The item named "${description}" and everything in it will be permanently deleted. Deleting an item can be undone.`,
             acceptLabel: 'Delete Item',
-            context: { action: 'delete-item', itemId }
+            context: { action: 'delete-item', index: index }
         });
     }
 
@@ -297,7 +297,8 @@ export class AppController extends Observer {
                 this.#model.deleteList(context.listId);
                 break;
             case "delete-item": 
-                this.#model.deleteItem(context.itemId); 
+                deleteItem = new DeleteItem_Transaction(this.#model, context.index);
+                this.#model.addTransaction(deleteItem);
                 break;
             default:
                 console.warn('AppController was confirmed for an unknown action:', context);
