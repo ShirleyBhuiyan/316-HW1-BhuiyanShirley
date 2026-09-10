@@ -6,39 +6,37 @@
  * PROTOTYPE DESIGN PATTERN - follows DuplicateItem_Transaction (closest example of a transaction that removes an item on undo)
  */
 
-
 import { jsTPS_Transaction } from '../../lib/jsTPS.js';
 
-export class DuplicateItem_Transaction extends jsTPS_Transaction {
+export class DeleteItem_Transaction extends jsTPS_Transaction {
     #model;
     #index;
-    #copy;
+    #itemDeleted;
 
     /**
      * @param {WolfieListsModel} model
-     * @param {number} index which item to duplicate
+     * @param {number} index which item to delete
      */
     constructor(model, index) {
         super();
         this.#model = model;
         this.#index = index;
-        this.#copy = null;
+        this.#itemDeleted = null;
     }
 
+    /* does the actual deleting action */ 
     doTransaction() {
-        if (this.#copy === null) {
-            const original = this.#model.getCurrentList()?.getItemAt(this.#index);
-            if (!original) return;
-            this.#copy = original.clone();
-        }
-        this.#model.addItemToCurrentList(this.#copy, this.#index + 1);
+        if (this.#itemDeleted === null) { //first time deleting item 
+            this.#itemDeleted = this.#model.removeItemFromCurrentList(this.#index); // removes item from list and returns it (used for undo)
+        }  
+        this.#model.removeItemFromCurrentList(this.#index); // for redoing - item already is saved
     }
 
     undoTransaction() {
-        this.#model.removeItemFromCurrentList(this.#index + 1);
+            this.#model.addItemToCurrentList(this.#itemDeleted, this.#index); //put item back in its original spot 
     }
 
     toString() {
-        return `DuplicateItem_Transaction(index ${this.#index})`;
+        return `DeleteItem_Transaction(index ${this.#index})`;
     }
 }
