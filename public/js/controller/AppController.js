@@ -297,7 +297,7 @@ export class AppController extends Observer {
                 this.#model.deleteList(context.listId);
                 break;
             case "delete-item": 
-                deleteItem = new DeleteItem_Transaction(this.#model, context.index);
+                let deleteItem = new DeleteItem_Transaction(this.#model, context.index);
                 this.#model.addTransaction(deleteItem);
                 break;
             default:
