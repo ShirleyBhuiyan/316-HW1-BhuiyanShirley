@@ -240,6 +240,7 @@ export class ListView extends Subject {
                 break;
             case "delete-item": 
                 this.notifyObservers(EventTypes.DELETE_ITEM_REQUESTED, { index });
+                break;
             default:
                 this.notifyObservers(EventTypes.EDIT_ITEM_REQUESTED, { index });
                 break;
