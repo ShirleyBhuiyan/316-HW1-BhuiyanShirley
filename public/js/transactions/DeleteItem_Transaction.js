@@ -40,6 +40,6 @@ export class DeleteItem_Transaction extends jsTPS_Transaction {
     }
 
     toString() {
-        return `DeleteItem_Transaction(index ${this.#index})`;
+        return 'DeleteItem_Transaction(index ${this.#index})';
     }
 }
