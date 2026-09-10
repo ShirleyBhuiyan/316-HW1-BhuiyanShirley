@@ -24,6 +24,7 @@ export class EventTypes {
     static DUPLICATE_ITEM_REQUESTED = 'DUPLICATE_ITEM_REQUESTED';
     static MOVE_ITEM_REQUESTED = 'MOVE_ITEM_REQUESTED';
     static DELETE_ITEM_REQUESTED = "DELETE_ITEM_REQUESTED";
+    static ADD_ITEM_REQUESTED = "ADD_ITEM_REQUESTED";
 
     // ----- sent by the ItemModal -----
     static ITEM_MODAL_COMMIT = 'ITEM_MODAL_COMMIT';
