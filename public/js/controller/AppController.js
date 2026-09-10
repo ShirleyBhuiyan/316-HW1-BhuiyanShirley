@@ -99,7 +99,7 @@ export class AppController extends Observer {
                 this.#openList(event.get('listId'));
                 break;
             case EventTypes.DELETE_LIST_REQUESTED:
-                this.#confirmDeleteList(event.get('listId'), event.get('listName'));
+                this.#confirmDeleteList(event.get('index'));
                 break;
 
             // ---------- the list screen ----------
