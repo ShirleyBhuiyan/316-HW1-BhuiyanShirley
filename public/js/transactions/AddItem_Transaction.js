@@ -1,0 +1,39 @@
+/**
+ * AddItem_Transaction.js
+ *
+ * Adds one item to list.  Action is undoable. 
+ *
+*/
+
+import { jsTPS_Transaction } from '../../lib/jsTPS.js';
+
+export class AddItem_Transaction extends jsTPS_Transaction {
+    #model;
+    #index;
+    #item;
+
+    /**
+     * @param {WolfieListsModel} model
+     * @param {number} index which item to delete
+     */
+    constructor(model, index) {
+        super();
+        this.#model = model;
+        this.#index = index;
+        this.#item = item;
+    }
+
+    /* does the actual deleting action */ 
+    doTransaction() {
+        this.#model.addItemToCurrentList(this.#index, this.#item);
+    }
+
+    // Undo addition of item = get rid of item 
+    undoTransaction() {
+        this.#model.removeItemFromCurrentList(this.#index); 
+    }
+
+    toString() {
+        return 'AddItem_Transaction(index ${this.#index})';
+    }
+}
