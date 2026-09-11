@@ -92,8 +92,10 @@ export class ItemModal extends Modal {
 
         this.#heading.textContent = 'New Item';
         this.#okButton.textContent = 'Add';
+        this.#previousButton.disabled = true; 
+        this.#nextButton.disabled = true; 
         this.#loadValues(item.getValues());
-        this.#updateNavigationButtons();
+        
         this.show();
     }
 
