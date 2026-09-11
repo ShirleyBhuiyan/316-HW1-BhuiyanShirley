@@ -35,6 +35,6 @@ export class AddItem_Transaction extends jsTPS_Transaction {
     }
 
     toString() {
-        return 'AddItem_Transaction(index ${this.#index})';
+        return `AddItem_Transaction(index ${this.#index})`;
     }
 }

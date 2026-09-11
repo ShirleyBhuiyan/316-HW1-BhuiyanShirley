@@ -27,6 +27,7 @@ import { MoveItem_Transaction } from '../transactions/MoveItem_Transaction.js';
 import { RenameList_Transaction } from '../transactions/RenameList_Transaction.js';
 import {AddItem_Transaction} from  '../transactions/AddItem_Transaction.js';
 
+
 export class AppController extends Observer {
     #model;
     #homeView;
@@ -248,7 +249,8 @@ export class AppController extends Observer {
         // checks whether item is new - new items have index of -1 
         if (index === -1) { 
             const item = new ListItem(values); // create the item 
-            this.#model.AddItem_Transaction(this.#model, list.size(), item); // add it 
+            addNewItem = new AddItem_Transaction(this.#model, list.size(), item); 
+            this.#model.addTransaction(addNewItem);
         } else { 
         const item = list.getItemAt(index);
         if (item === null) {
@@ -270,6 +272,7 @@ export class AppController extends Observer {
         } else { 
             this.#itemModal.hide() 
         }
+    }
     }
 
     #confirmDeleteList(listId, listName) {
