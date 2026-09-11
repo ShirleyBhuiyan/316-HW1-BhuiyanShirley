@@ -29,8 +29,6 @@ import {AddItem_Transaction} from  '../transactions/AddItem_Transaction.js';
 
 import { ListItem } from '../model/ListItem.js';
 
-
-
 export class AppController extends Observer {
     #model;
     #homeView;
@@ -106,7 +104,8 @@ export class AppController extends Observer {
             case EventTypes.DELETE_LIST_REQUESTED:
                 this.#confirmDeleteList(event.get('index'));
                 break;
-
+            case EventTypes.DUPLICATE_LIST_REQUESTED: 
+                this.#model.duplicateList(event.get('listId')); // no transaction b/c we dont want it undoable 
             // ---------- the list screen ----------
             case EventTypes.UNDO_REQUESTED:
                 this.#model.undo();
