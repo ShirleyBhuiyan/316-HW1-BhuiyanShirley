@@ -178,8 +178,13 @@ export class WolfieListsModel extends Subject {
      * away directly beneath the original.
      *
      * @param {string} listId the list to copy
-     * @return {WolfieList|null} the copy
+     * @return {WolfieList|null} the copy / returns the copy, or null if there is no list with that id
      */
+    duplicateList(listId) { 
+        
+    }
+
+
     /**
      * @param {string} listId the list to throw away
      * @return {boolean} true if a list was actually removed
