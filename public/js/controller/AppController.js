@@ -124,6 +124,9 @@ export class AppController extends Observer {
             case EventTypes.EDIT_ITEM_REQUESTED:
                 this.#itemModal.openForItem(this.#model.getCurrentList(), event.get('index'));
                 break;
+            case EventTypes.ADD_ITEM_REQUESTED: 
+                this.#itemModal.openNewItem(this.#model.getCurrentList(), event.get('index'));
+            break; 
             case EventTypes.DUPLICATE_ITEM_REQUESTED:
                 this.#model.addTransaction(
                     new DuplicateItem_Transaction(this.#model, event.get('index')));
