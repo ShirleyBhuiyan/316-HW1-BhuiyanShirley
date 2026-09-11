@@ -87,7 +87,6 @@ export class ItemModal extends Modal {
      * @param {number} index which item
      */
     openNewItem(list) {
-        this.#index = index;
         this.#itemCount = list.size();
 
         this.#heading.textContent = 'New Item';
