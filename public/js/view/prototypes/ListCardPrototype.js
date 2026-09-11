@@ -60,5 +60,9 @@ export class ListCardPrototype extends CardPrototype {
         const deleteButton = CardPrototype.requirePart(element, '[data-action="delete-list"]');
         deleteButton.title = `Delete ${list.name}`;
         deleteButton.setAttribute('aria-label', `Delete the list named ${list.name}`);
+
+        const duplicateButton = CardPrototype.requirePart(element, '[data-action="duplicate-list"]');
+        duplicateButton.title = `duplicateButton ${list.name}`;
+        duplicateButton.setAttribute('aria-label', `Duplicate the list named ${list.name}`);
     }
 }
