@@ -102,6 +102,7 @@ export class ItemModal extends Modal {
         this.#checkboxInput.value = false; // returns false if completed value is null 
         
         this.show();
+        this.#index = -1; // item always goes at the end of the list
     }
 
     /**
