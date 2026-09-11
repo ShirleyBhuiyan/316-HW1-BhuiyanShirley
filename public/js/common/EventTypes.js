@@ -14,6 +14,7 @@ export class EventTypes {
     static CREATE_LIST_REQUESTED = 'CREATE_LIST_REQUESTED';
     static OPEN_LIST_REQUESTED = 'OPEN_LIST_REQUESTED';
     static DELETE_LIST_REQUESTED = 'DELETE_LIST_REQUESTED';
+    static DUPLICATE_LIST_REQUESTED = "DUPLICATE_LIST_REQUESTED";
 
     // ----- sent by the ListView -----
     static UNDO_REQUESTED = 'UNDO_REQUESTED';
