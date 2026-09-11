@@ -258,10 +258,11 @@ export class AppController extends Observer {
             let addNewItem = new AddItem_Transaction(this.#model, list.size(), item); 
             this.#model.addTransaction(addNewItem);
         } else { 
-        const item = list.getItemAt(index);
-        if (item === null) {
-            this.#itemModal.hide();
-            return;
+            const item = list.getItemAt(index);
+            if (item === null) {
+                this.#itemModal.hide();
+                return;
+            }
         }
 
         const oldValues = item.getValues();
@@ -279,7 +280,7 @@ export class AppController extends Observer {
             this.#itemModal.hide() 
         }
     }
-    }
+    
 
     #confirmDeleteList(listId, listName) {
         this.#confirmModal.ask({
