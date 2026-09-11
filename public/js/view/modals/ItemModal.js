@@ -86,7 +86,7 @@ export class ItemModal extends Modal {
      * @param {WolfieList} list the list that item belongs to
      * @param {number} index which item
      */
-    openNewItem(list, index) {
+    openNewItem(list) {
         this.#index = index;
         this.#itemCount = list.size();
 
@@ -94,7 +94,13 @@ export class ItemModal extends Modal {
         this.#okButton.textContent = 'Add';
         this.#previousButton.disabled = true; 
         this.#nextButton.disabled = true; 
-        this.#loadValues(item.getValues());
+        
+        // default values when user tries to make new item 
+        this.#descriptionInput.value = '';
+        this.#dateEnteredInput.value = DateUtil.today();
+        this.#priorityInput.value = "Low"; // returns low if priority value is null 
+        this.#targetDateInput.value = ''; // returns no date if target value is null 
+        this.#checkboxInput.value = false; // returns false if completed value is null 
         
         this.show();
     }
