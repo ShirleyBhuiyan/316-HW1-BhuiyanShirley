@@ -28,6 +28,7 @@ export class ListView extends Subject {
     #homeButton;
     #listNameInput;
     #cardPrototype;
+    #addItemButton; 
 
     // drag and drop bookkeeping
     #dragFromIndex;
@@ -49,6 +50,7 @@ export class ListView extends Subject {
         this.#closeButton = document.getElementById('close-button');
         this.#homeButton = document.getElementById('home-button');
         this.#listNameInput = document.getElementById('list-name-input');
+        this.#addItemButton = document.getElementById("add-item-button");
 
         this.#cardPrototype = new ItemCardPrototype();
 
@@ -171,6 +173,10 @@ export class ListView extends Subject {
 
         this.#closeButton.addEventListener('click', () => {
             this.notifyObservers(EventTypes.CLOSE_LIST_REQUESTED);
+        });
+
+        this.#addItemButton.addEventListener('click', () => {
+            this.notifyObservers(EventTypes.ADD_ITEM_REQUESTED);
         });
 
         // The Wolfie in the top left corner is a second way of doing exactly
