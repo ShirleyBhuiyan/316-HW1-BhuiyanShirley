@@ -181,7 +181,12 @@ export class WolfieListsModel extends Subject {
      * @return {WolfieList|null} the copy / returns the copy, or null if there is no list with that id
      */
     duplicateList(listId) { 
-        
+        const index = this.#lists.findIndex((list) => list.id === listId);
+        if (index < 0) return false;
+
+
+
+
     }
 
 
