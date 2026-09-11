@@ -25,7 +25,7 @@ export class AddItem_Transaction extends jsTPS_Transaction {
 
     /* does the actual deleting action */ 
     doTransaction() {
-        this.#model.addItemToCurrentList(this.#index, this.#item);
+        this.#model.addItemToCurrentList(this.#item, this.#index);
     }
 
     // Undo addition of item = get rid of item 

@@ -81,6 +81,23 @@ export class ItemModal extends Modal {
     }
 
     /**
+     * Opens the modal for a new item that is being added 
+     *
+     * @param {WolfieList} list the list that item belongs to
+     * @param {number} index which item
+     */
+    openNewItem(list, index) {
+        this.#index = index;
+        this.#itemCount = list.size();
+
+        this.#heading.textContent = 'New Item';
+        this.#okButton.textContent = 'Add';
+        this.#loadValues(item.getValues());
+        this.#updateNavigationButtons();
+        this.show();
+    }
+
+    /**
      * The description is the field the user actually came here to type in, so
      * that is where focus belongs, not on whatever control happens to come first.
      */
