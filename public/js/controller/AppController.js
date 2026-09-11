@@ -245,6 +245,11 @@ export class AppController extends Observer {
         }
 
         // record the edit, unless nothing actually changed
+        // checks whether item is new - new items have index of -1 
+        if (index === -1) { 
+            const item = new ListItem(values); // create the item 
+            this.#model.AddItem_Transaction(this.#model, list.size(), item); // add it 
+        } else { 
         const item = list.getItemAt(index);
         if (item === null) {
             this.#itemModal.hide();

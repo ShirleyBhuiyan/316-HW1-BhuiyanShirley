@@ -15,8 +15,9 @@ export class AddItem_Transaction extends jsTPS_Transaction {
     /**
      * @param {WolfieListsModel} model
      * @param {number} index which item to delete
+     * @oaram {ListItem} item - the item user is trying to add 
      */
-    constructor(model, index) {
+    constructor(model, index, item) {
         super();
         this.#model = model;
         this.#index = index;
