@@ -27,6 +27,9 @@ import { MoveItem_Transaction } from '../transactions/MoveItem_Transaction.js';
 import { RenameList_Transaction } from '../transactions/RenameList_Transaction.js';
 import {AddItem_Transaction} from  '../transactions/AddItem_Transaction.js';
 
+import { ListItem } from '../model/ListItem.js';
+
+
 
 export class AppController extends Observer {
     #model;
