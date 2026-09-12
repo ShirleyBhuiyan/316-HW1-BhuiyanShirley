@@ -55,6 +55,7 @@ export class ItemCardPrototype extends CardPrototype {
         CardPrototype.requirePart(element, '.priority-pill').textContent = item.priority; 
 
         if (item.completed === true) { 
+            element.setAttribute('aria-label', `Open the completed item ${item.description}`);
             CardPrototype.requirePart(element, '.item-completed-mark').textContent = "✔";
             element.classList.add("item-completed");
             element.classList.add(".item-card.item-completed");
@@ -71,5 +72,7 @@ export class ItemCardPrototype extends CardPrototype {
             CardPrototype.requirePart(element, '.priority-pill').classList.add("priority-low"); 
         }
 
+        let duplicateButton = CardPrototype.requirePart(element, '[data-action="duplicate-item"]'); 
+        duplicateButton.setAttribute('aria-label', `Duplicate ${item.description}`);
     }
 }
