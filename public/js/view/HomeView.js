@@ -157,7 +157,7 @@ export class HomeView extends Subject {
             case 'delete-list':
                 this.notifyObservers(EventTypes.DELETE_LIST_REQUESTED, { listId,listName: list.name });
                 break;
-            case "delete-list": 
+            case "duplicate-list": 
                 this.notifyObservers(EventTypes.DUPLICATE_LIST_REQUESTED, {listId, listName: list.name } ); 
             default:
                 this.notifyObservers(EventTypes.OPEN_LIST_REQUESTED, { listId });
