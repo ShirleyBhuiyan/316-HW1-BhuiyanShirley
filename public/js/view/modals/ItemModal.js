@@ -87,8 +87,6 @@ export class ItemModal extends Modal {
      * @param {number} index which item
      */
     openForNewItem() {
-        this.#itemCount = list.size();
-
         this.#heading.textContent = 'New Item';
         this.#okButton.textContent = 'Add';
         this.#previousButton.disabled = true; 
@@ -99,7 +97,7 @@ export class ItemModal extends Modal {
         this.#dateEnteredInput.value = DateUtil.today();
         this.#priorityInput.value = "Low"; // returns low if priority value is null 
         this.#targetDateInput.value = ''; // returns no date if target value is null 
-        this.#checkboxInput.value = false; // returns false if completed value is null 
+        this.#checkboxInput.checked = false; // returns false if completed value is null 
         
         this.show();
         this.#index = -1; // item always goes at the end of the list, otherwise index from clicking on another item would save and new added item would go under it 
