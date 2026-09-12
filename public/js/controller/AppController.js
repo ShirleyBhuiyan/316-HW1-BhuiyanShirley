@@ -106,6 +106,7 @@ export class AppController extends Observer {
                 break;
             case EventTypes.DUPLICATE_LIST_REQUESTED: 
                 this.#model.duplicateList(event.get('listId')); // no transaction b/c we dont want it undoable 
+                break; 
             // ---------- the list screen ----------
             case EventTypes.UNDO_REQUESTED:
                 this.#model.undo();
