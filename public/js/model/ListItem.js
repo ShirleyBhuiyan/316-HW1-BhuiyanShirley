@@ -81,7 +81,7 @@ export class ListItem {
         return this.#priority; 
     }
     get completed() { 
-        return this.#completed;
+        return this.#completed === true;
     }
 
     isCompleted() { 
