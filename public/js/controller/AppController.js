@@ -263,12 +263,12 @@ export class AppController extends Observer {
                 this.#itemModal.hide();
                 return;
             }
-        }
 
-        const oldValues = item.getValues();
-        if (!EditItem_Transaction.valuesAreEqual(oldValues, values)) {
-            this.#model.addTransaction(
-                new EditItem_Transaction(this.#model, index, oldValues, values));
+            const oldValues = item.getValues();
+            if (!EditItem_Transaction.valuesAreEqual(oldValues, values)) {
+                this.#model.addTransaction(
+                    new EditItem_Transaction(this.#model, index, oldValues, values));
+            }
         }
 
         // Next keeps the modal open and moves it onto the following item
