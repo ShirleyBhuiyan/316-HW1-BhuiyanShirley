@@ -17,7 +17,7 @@ export class AddItem_Transaction extends jsTPS_Transaction {
      * @param {number} index which item to delete
      * @oaram {ListItem} item - the item user is trying to add 
      */
-    constructor(model, index, item) {
+    constructor(model, item, index) {
         super();
         this.#model = model;
         this.#index = index;
