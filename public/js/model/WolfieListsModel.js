@@ -195,7 +195,6 @@ export class WolfieListsModel extends Subject {
         return copiedList; 
     }
 
-
     /**
      * @param {string} listId the list to throw away
      * @return {boolean} true if a list was actually removed
