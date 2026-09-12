@@ -245,10 +245,10 @@ export class ListView extends Subject {
                 this.notifyObservers(EventTypes.DUPLICATE_ITEM_REQUESTED, { index });
                 break;
             case "delete-item": 
-                this.notifyObservers(EventTypes.DELETE_ITEM_REQUESTED, { index });
+                this.notifyObservers(EventTypes.DELETE_ITEM_REQUESTED, { index, description: item.description});
                 break;
             default:
-                this.notifyObservers(EventTypes.EDIT_ITEM_REQUESTED, { index });
+                this.notifyObservers(EventTypes.EDIT_ITEM_REQUESTED, { index , description: item.description});
                 break;
         }
     }
