@@ -86,7 +86,7 @@ export class ItemModal extends Modal {
      * @param {WolfieList} list the list that item belongs to
      * @param {number} index which item
      */
-    openNewItem(list) {
+    openForNewItem() {
         this.#itemCount = list.size();
 
         this.#heading.textContent = 'New Item';
