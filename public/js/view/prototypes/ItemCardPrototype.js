@@ -74,5 +74,8 @@ export class ItemCardPrototype extends CardPrototype {
 
         let duplicateButton = CardPrototype.requirePart(element, '[data-action="duplicate-item"]'); 
         duplicateButton.setAttribute('aria-label', `Duplicate ${item.description}`);
+
+        let deleteButton = CardPrototype.requirePart(element, '[data-action="delete-item"]'); 
+        deleteButton.setAttribute('aria-label', `Delete ${item.description}`);
     }
 }
