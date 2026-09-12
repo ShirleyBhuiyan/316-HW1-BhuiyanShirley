@@ -178,15 +178,19 @@ export class WolfieListsModel extends Subject {
      * away directly beneath the original.
      *
      * @param {string} listId the list to copy
-     * @return {WolfieList|null} the copy / returns the copy, or null if there is no list with that id
+     * @return {WolfieList|null} copiedList - returns the copy, or null if there is no list with that id
      */
     duplicateList(listId) { 
         const index = this.#lists.findIndex((list) => list.id === listId);
         if (index < 0) return false;
 
+        let originalList = getLists()[index]; 
+        let copiedList = originalList.clone(copyName); // from WolfieList, does deep copy
 
+        this.#lists.splice(index + 1, 0, copiedList); // at index + 1, remove 0 lists and add copiedList into the array
 
-
+        this.#saveAndAnnounceLists(); 
+        return copiedList; 
     }
 
 
