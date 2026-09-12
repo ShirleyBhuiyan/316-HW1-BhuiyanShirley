@@ -77,4 +77,8 @@ export class ListItemIterator extends Iterator {
         this.#cursor = 0;
         this.#indexOfLastReturned = -1;
     }
+
+    size() { 
+        return this.#list.size(); 
+    }
 }
