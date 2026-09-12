@@ -184,9 +184,9 @@ export class WolfieListsModel extends Subject {
         const index = this.#lists.findIndex((list) => list.id === listId);
         if (index < 0) return null;
 
-        let copiedListName = this.#buildUnusedName(`${originalList.name}`); 
-
         let originalList = this.getLists()[index]; 
+        
+        let copiedListName = this.#buildUnusedName(`${originalList.name}`); 
         let copiedList = originalList.clone(copiedListName); // from WolfieList, does deep copy
         
         this.#lists.splice(index + 1, 0, copiedList); // at index + 1, remove 0 lists and add copiedList into the array
