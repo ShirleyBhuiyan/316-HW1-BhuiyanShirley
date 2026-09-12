@@ -295,7 +295,7 @@ export class AppController extends Observer {
     #confirmDeleteItem(index, description) {
         this.#confirmModal.ask({
             title: 'Delete This Item?',
-            message: `The item named "${description}" and everything in it will be permanently deleted. Deleting an item can be undone.`,
+            message: `The item named "${description}" and everything in it will be permanently deleted.  You can undo this action.`,
             acceptLabel: 'Delete Item',
             context: { action: 'delete-item', index: index }
         });
