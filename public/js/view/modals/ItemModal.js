@@ -159,9 +159,14 @@ export class ItemModal extends Modal {
      * @return {Object} whatever the user has typed, cleaned up
      */
     #collectValues() {
+        let targetDate = this.#targetDateInput.value.trim(); 
+        if (targetDate === '') { 
+            targetDate = null; 
+        }
+
         return {
             description: this.#descriptionInput.value.trim(),
-            targetDate: this.#targetDateInput.value.trim(),
+            targetDate: targetDate, 
             dateEntered: this.#dateEnteredInput.value || DateUtil.today(),
             priority: this.#priorityInput.value, 
             completed: this.#checkboxInput.checked //checked is alreaday built in property 
