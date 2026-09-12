@@ -102,7 +102,7 @@ export class AppController extends Observer {
                 this.#openList(event.get('listId'));
                 break;
             case EventTypes.DELETE_LIST_REQUESTED:
-                this.#confirmDeleteList(event.get('listId')), event.get("listName");
+                this.#confirmDeleteList(event.get('listId'), event.get("listName"));
                 break;
             case EventTypes.DUPLICATE_LIST_REQUESTED: 
                 this.#model.duplicateList(event.get('listId')); // no transaction b/c we dont want it undoable 
