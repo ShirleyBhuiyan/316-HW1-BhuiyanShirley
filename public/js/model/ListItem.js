@@ -83,6 +83,10 @@ export class ListItem {
     get completed() { 
         return this.#completed;
     }
+
+    isCompleted() { 
+        return this.completed;  
+    }
    
     /**
      * @return {Object} just this item's editable values, i.e. everything except
