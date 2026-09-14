@@ -51,6 +51,7 @@ export class ListItem {
         this.#description = description;
         this.#dateEntered = DateUtil.clean(dateEntered) ?? DateUtil.today();
 
+        // checks the priority 
         if (priority === "Medium") { 
             this.#priority = "Medium"; // sets priority to medium if user chooses medium 
         } else if (priority === "High") { 
@@ -59,9 +60,10 @@ export class ListItem {
             this.#priority = "Low"; // ensures default priority to low
         }
 
+        //store whether item has been completed or not 
         this.#completed = completed; // completed is set to false by default, user can set to true once task completed 
-        this.#targetDate = DateUtil.clean(targetDate); // clean checks if it is a valid date 
-
+      
+        this.#targetDate = DateUtil.clean(targetDate); // clean checks if it is a valid date  - if not valid, its null 
     }
 
 
@@ -84,6 +86,7 @@ export class ListItem {
         return this.#completed === true;
     }
 
+    // returns whether or not the item is marked as completed 
     isCompleted() { 
         return this.completed;  
     }
@@ -121,18 +124,19 @@ export class ListItem {
         if (dateEntered !== undefined) this.#dateEntered = DateUtil.clean(dateEntered) ?? this.#dateEntered;
         if (targetDate !== undefined) this.#targetDate = DateUtil.clean(targetDate);
 
+        //updates priority 
         if (priority !== undefined) { 
             if (priority === "Medium") { 
                 this.#priority = "Medium"; 
             } else if (priority === "High") { 
                 this.#priority = "High"; 
             } else { 
-                this.#priority = "Low"; 
+                this.#priority = "Low"; // anything else becomse low 
             }
         }
 
         if (completed !== undefined) { 
-            this.#completed = completed; 
+            this.#completed = completed; //updates status 
         }
     }
 
