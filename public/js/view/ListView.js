@@ -50,7 +50,7 @@ export class ListView extends Subject {
         this.#closeButton = document.getElementById('close-button');
         this.#homeButton = document.getElementById('home-button');
         this.#listNameInput = document.getElementById('list-name-input');
-        this.#addItemButton = document.getElementById("add-item-button");
+        this.#addItemButton = document.getElementById("add-item-button"); // fets add item button from html so it can become clickable 
 
         this.#cardPrototype = new ItemCardPrototype();
 
@@ -176,7 +176,7 @@ export class ListView extends Subject {
         });
 
         this.#addItemButton.addEventListener('click', () => {
-            this.notifyObservers(EventTypes.ADD_ITEM_REQUESTED);
+            this.notifyObservers(EventTypes.ADD_ITEM_REQUESTED); // when user clicks, controller knows that this was requested 
         });
 
         // The Wolfie in the top left corner is a second way of doing exactly
@@ -245,7 +245,7 @@ export class ListView extends Subject {
                 this.notifyObservers(EventTypes.DUPLICATE_ITEM_REQUESTED, { index });
                 break;
             case "delete-item": 
-                this.notifyObservers(EventTypes.DELETE_ITEM_REQUESTED, { index, description: item.description});
+                this.notifyObservers(EventTypes.DELETE_ITEM_REQUESTED, { index, description: item.description}); //tells controller which item user wants to delete, description sent for confirmation msg 
                 break;
             default:
                 this.notifyObservers(EventTypes.EDIT_ITEM_REQUESTED, { index , description: item.description});
