@@ -146,7 +146,7 @@ export class HomeView extends Subject {
         if (card === null) return;
 
         const listId = card.dataset.listId;
-        const list = this.#model.getListById(listId);
+        const list = this.#model.getListById(listId); 
         if (list === null) return;
 
         // was the button on the right pressed, or the card itself?
@@ -158,7 +158,7 @@ export class HomeView extends Subject {
                 this.notifyObservers(EventTypes.DELETE_LIST_REQUESTED, { listId,listName: list.name });
                 break;
             case "duplicate-list": 
-                this.notifyObservers(EventTypes.DUPLICATE_LIST_REQUESTED, {listId, listName: list.name } ); 
+                this.notifyObservers(EventTypes.DUPLICATE_LIST_REQUESTED, {listId, listName: list.name } ); // tells controler user wants to duplicate list identified through listId
                 break;
             default:
                 this.notifyObservers(EventTypes.OPEN_LIST_REQUESTED, { listId });
