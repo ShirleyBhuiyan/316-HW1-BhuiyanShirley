@@ -9,10 +9,12 @@
  * "the user has requested that this list be deleted". Deciding what to actually
  * do about that request is the controller's job, not the view's.
  */
+// stores the names of all the events and sends them when requested 
+// user clicks to do an action, event types sends the event to app controller,  controller tells the model what to do
 export class EventTypes {
     // ----- sent by the HomeView -----
     static CREATE_LIST_REQUESTED = 'CREATE_LIST_REQUESTED';
-    static OPEN_LIST_REQUESTED = 'OPEN_LIST_REQUESTED';
+    static OPEN_LIST_REQUESTED = 'OPEN_LIST_REQUESTED'; 
     static DELETE_LIST_REQUESTED = 'DELETE_LIST_REQUESTED';
     static DUPLICATE_LIST_REQUESTED = "DUPLICATE_LIST_REQUESTED";
 

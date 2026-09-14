@@ -25,9 +25,9 @@ import { DeleteItem_Transaction } from '../transactions/DeleteItem_Transaction.j
 import { EditItem_Transaction } from '../transactions/EditItem_Transaction.js';
 import { MoveItem_Transaction } from '../transactions/MoveItem_Transaction.js';
 import { RenameList_Transaction } from '../transactions/RenameList_Transaction.js';
-import {AddItem_Transaction} from  '../transactions/AddItem_Transaction.js';
+import {AddItem_Transaction} from  '../transactions/AddItem_Transaction.js'; // adds transaction for creating new item 
 
-import { ListItem } from '../model/ListItem.js';
+import { ListItem } from '../model/ListItem.js'; // to create a newListItem when the user adds an item 
 
 export class AppController extends Observer {
     #model;
@@ -125,18 +125,18 @@ export class AppController extends Observer {
                 this.#itemModal.openForItem(this.#model.getCurrentList(), event.get('index'));
                 break;
             case EventTypes.ADD_ITEM_REQUESTED: 
-                this.#itemModal.openForNewItem();
+                this.#itemModal.openForNewItem(); //opens item modal as new item so user can enter info for new item 
             break; 
             case EventTypes.DUPLICATE_ITEM_REQUESTED:
                 this.#model.addTransaction(
-                    new DuplicateItem_Transaction(this.#model, event.get('index')));
+                    new DuplicateItem_Transaction(this.#model, event.get('index'))); // create a new transaction for duplicatin selected item  so it can be undone/redone 
                 break;
             case EventTypes.DELETE_ITEM_REQUESTED:
-                this.#confirmDeleteItem(event.get('index'), event.get("description")); // confirms delete request 
+                this.#confirmDeleteItem(event.get('index'), event.get("description")); // confirms delete request, index and description are taken from event sent by listView
                 break;
             case EventTypes.MOVE_ITEM_REQUESTED:
                 this.#model.addTransaction(new MoveItem_Transaction(
-                    this.#model, event.get('fromIndex'), event.get('toIndex')));
+                    this.#model, event.get('fromIndex'), event.get('toIndex'))); // creates transaction so the item can move from its original position into the new one, can be undone/redone 
                 break;
 
             // ---------- the item modal ----------
@@ -251,20 +251,19 @@ export class AppController extends Observer {
             return;
         }
 
-        // record the edit, unless nothing actually changed
         // checks whether item is new - new items have index of -1 
         if (index === -1) { 
-            const item = new ListItem(values); // create the item 
-            let addNewItem = new AddItem_Transaction(this.#model, item, list.size()); 
-            this.#model.addTransaction(addNewItem);
+            const item = new ListItem(values); // create the listItem using info entered in modal 
+            let addNewItem = new AddItem_Transaction(this.#model, item, list.size()); // create transaction to add new item to end of list (identified by list.size())
+            this.#model.addTransaction(addNewItem); // can be undone/redone 
         } else { 
-            const item = list.getItemAt(index);
+            const item = list.getItemAt(index); //if not new item, then get exisiting item the user was interacting with 
             if (item === null) {
                 this.#itemModal.hide();
                 return;
             }
 
-            const oldValues = item.getValues();
+            const oldValues = item.getValues(); // saves original values so edit transaction knows what changed in case of undo 
             if (!EditItem_Transaction.valuesAreEqual(oldValues, values)) {
                 this.#model.addTransaction(
                     new EditItem_Transaction(this.#model, index, oldValues, values));
@@ -291,7 +290,6 @@ export class AppController extends Observer {
         });
     }
 
-    // FIX this 
     #confirmDeleteItem(index, description) {
         this.#confirmModal.ask({
             title: 'Delete This Item?',

@@ -19,14 +19,14 @@
  * receives another view, and the model receives nothing at all. Those absences
  * are the whole design.
  */
-import { WolfieListsModel } from './model/WolfieListsModel.js';
-import { HomeView } from './view/HomeView.js';
-import { ListView } from './view/ListView.js';
-import { ItemModal } from './view/modals/ItemModal.js';
-import { ConfirmModal } from './view/modals/ConfirmModal.js';
-import { AlertModal } from './view/modals/AlertModal.js';
-import { AppController } from './controller/AppController.js';
-
+import { WolfieListsModel } from './model/WolfieListsModel.js'; //undo/redo info, stores application lists
+import { HomeView } from './view/HomeView.js'; // displays homepage and user's lists 
+import { ListView } from './view/ListView.js'; // displays items in list 
+import { ItemModal } from './view/modals/ItemModal.js'; // item menu 
+import { ConfirmModal } from './view/modals/ConfirmModal.js'; // when application needs to confirm action from user 
+import { AlertModal } from './view/modals/AlertModal.js'; // messages displayed to user 
+import { AppController } from './controller/AppController.js'; //connects modals, views, and models, the user performs actions, decides when what should happen
+ 
 const model = new WolfieListsModel();
 
 const homeView = new HomeView(model);
