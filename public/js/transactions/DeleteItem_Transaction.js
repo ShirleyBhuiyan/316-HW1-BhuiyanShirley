@@ -29,7 +29,7 @@ export class DeleteItem_Transaction extends jsTPS_Transaction {
         if (this.#itemDeleted === null) { //first time deleting item 
             this.#itemDeleted = this.#model.removeItemFromCurrentList(this.#index); // removes item from list and returns it (used for undo)
         }  else { 
-        this.#model.removeItemFromCurrentList(this.#index); // for redoing - item already is saved
+        this.#model.removeItemFromCurrentList(this.#index); // for redoing - item already is saved so it only needs to be removed again 
         }
     }
 

@@ -14,7 +14,7 @@ export class AddItem_Transaction extends jsTPS_Transaction {
 
     /**
      * @param {WolfieListsModel} model
-     * @param {number} index which item to delete
+     * @param {number} index which item to add 
      * @oaram {ListItem} item - the item user is trying to add 
      */
     constructor(model, item, index) {
@@ -24,12 +24,12 @@ export class AddItem_Transaction extends jsTPS_Transaction {
         this.#item = item;
     }
 
-    /* does the actual deleting action */ 
+    /* does the actual deleting action by asking model to add item at orig position*/ 
     doTransaction() {
         this.#model.addItemToCurrentList(this.#item, this.#index);
     }
 
-    // Undo addition of item = get rid of item 
+    // Undo addition of item by removing item from the position it was added to 
     undoTransaction() {
         this.#model.removeItemFromCurrentList(this.#index); 
     }

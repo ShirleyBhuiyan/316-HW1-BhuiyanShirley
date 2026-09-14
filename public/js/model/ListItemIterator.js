@@ -46,7 +46,7 @@ export class ListItemIterator extends Iterator {
      */
     hasNext() {
         // size() instead of .length because we want to know how many items are actually in the list 
-        return this.#cursor < this.#list.size(); 
+        return this.#cursor < this.#list.size(); // compares position of cursor with num of items in list 
     }
 
     /**

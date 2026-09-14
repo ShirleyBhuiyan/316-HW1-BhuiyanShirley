@@ -27,9 +27,10 @@ export class DuplicateItem_Transaction extends jsTPS_Transaction {
     }
 
     doTransaction() {
+
         if (this.#copy === null) {
             const original = this.#model.getCurrentList()?.getItemAt(this.#index);
-            if (!original) return;
+            if (!original) return; 
             this.#copy = original.clone();
         }
         this.#model.addItemToCurrentList(this.#copy, this.#index + 1);

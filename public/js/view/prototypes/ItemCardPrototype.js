@@ -45,15 +45,16 @@ export class ItemCardPrototype extends CardPrototype {
      * @param {number} index where that item currently sits in the list
      */
     initializeClone(element, item, index) {
-        element.dataset.itemId = item.id;
+        element.dataset.itemId = item.id; 
         element.dataset.index = String(index);
-        element.setAttribute('aria-label', `Open the item  ${item.description}`);
+        element.setAttribute('aria-label', `Open the item  ${item.description}`); // gives card label that describes what it does
 
         CardPrototype.requirePart(element, '.item-description').textContent = item.description;
         CardPrototype.requirePart(element, '.item-date.item-date-entered').textContent = DateUtil.format(item.dateEntered);
         CardPrototype.requirePart(element, '.item-target-date').textContent = DateUtil.format(item.targetDate);
         CardPrototype.requirePart(element, '.priority-pill').textContent = item.priority; 
 
+        // changes card appearance if item has been completed 
         if (item.completed === true) { 
             element.setAttribute('aria-label', `Open the completed item ${item.description}`);
             CardPrototype.requirePart(element, '.item-completed-mark').textContent = "✔";
@@ -61,6 +62,7 @@ export class ItemCardPrototype extends CardPrototype {
             element.classList.add(".item-card.item-completed");
         } 
 
+        //add priority class to card and to pill 
         if (item.priority === "High") { 
             element.classList.add("side-priority-high"); 
             CardPrototype.requirePart(element, '.priority-pill').classList.add("priority-high"); //finds priority part of item card, classList from lec 

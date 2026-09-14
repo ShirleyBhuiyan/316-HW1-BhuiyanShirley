@@ -181,12 +181,12 @@ export class WolfieListsModel extends Subject {
      * @return {WolfieList|null} copiedList - returns the copy, or null if there is no list with that id
      */
     duplicateList(listId) { 
-        const index = this.#lists.findIndex((list) => list.id === listId);
+        const index = this.#lists.findIndex((list) => list.id === listId); // finds position of list that user wants to duplicate 
         if (index < 0) return null;
 
-        let originalList = this.getLists()[index]; 
+        let originalList = this.getLists()[index]; // saves original list for copy
         
-        let copiedListName = this.#buildUnusedName(`Copy of ${originalList.name}`); 
+        let copiedListName = this.#buildUnusedName(`Copy of ${originalList.name}`); // copied list needs diff name from original 
         let copiedList = originalList.clone(copiedListName); // from WolfieList, does deep copy
         
         this.#lists.splice(index + 1, 0, copiedList); // at index + 1, remove 0 lists and add copiedList into the array
@@ -280,8 +280,8 @@ export class WolfieListsModel extends Subject {
      * @param {number} index where to insert, defaulting to the end
      */
     addItemToCurrentList(item, index = undefined) {
-        if (this.#currentList === null) return;
-        this.#currentList.addItem(item, index ?? this.#currentList.size());
+        if (this.#currentList === null) return; // list must be open before item added 
+        this.#currentList.addItem(item, index ?? this.#currentList.size()); // places at end if condition false 
         this.#saveAndAnnounceCurrentList();
     }
 
@@ -294,7 +294,7 @@ export class WolfieListsModel extends Subject {
         if (this.#currentList === null) return null;
         const removed = this.#currentList.removeItemAt(index);
         if (removed !== null) this.#saveAndAnnounceCurrentList();
-        return removed;
+        return removed; // so it can be restorable 
     }
 
     /**
