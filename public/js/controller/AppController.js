@@ -264,9 +264,9 @@ export class AppController extends Observer {
             }
 
             const oldValues = item.getValues(); // saves original values so edit transaction knows what changed in case of undo 
-            if (!EditItem_Transaction.valuesAreEqual(oldValues, values)) {
-                this.#model.addTransaction(
-                    new EditItem_Transaction(this.#model, index, oldValues, values));
+            if (!EditItem_Transaction.valuesAreEqual(oldValues, values)) { 
+                this.#model.addTransaction( 
+                    new EditItem_Transaction(this.#model, index, oldValues, values)); // only creates new edit transaction if values have changed 
             }
         }
 
@@ -286,11 +286,12 @@ export class AppController extends Observer {
             title: 'Delete This List?',
             message: `The list named "${listName}" and everything in it will be permanently deleted. Deleting a list cannot be undone.`,
             acceptLabel: 'Delete List',
-            context: { action: 'delete-list', listId }
+            context: { action: 'delete-list', listId } // stores listId  so controller knows which list to delete if user accepts confirmation 
         });
     }
 
     #confirmDeleteItem(index, description) {
+        // actually shows confirmation message before deleting item by index 
         this.#confirmModal.ask({
             title: 'Delete This Item?',
             message: `The item named "${description}" and everything in it will be permanently deleted.  You can undo this action.`,
@@ -311,8 +312,8 @@ export class AppController extends Observer {
                 this.#model.deleteList(context.listId);
                 break;
             case "delete-item": 
-                let deleteItem = new DeleteItem_Transaction(this.#model, context.index);
-                this.#model.addTransaction(deleteItem);
+                let deleteItem = new DeleteItem_Transaction(this.#model, context.index); // creates delete transaction for item, can be undone 
+                this.#model.addTransaction(deleteItem); // deletion is performed and added onto transac stack 
                 break;
             default:
                 console.warn('AppController was confirmed for an unknown action:', context);
